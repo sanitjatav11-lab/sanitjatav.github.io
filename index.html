@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANIT JATAV - AI Photo Editing</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#10101b;
+ color:white;
+}
+header{
+ background:#19192b;
+ padding:22px 15px;
+ text-align:center;
+ border-bottom:2px solid #8b5cf6;
+}
+header h1{color:#a78bfa;margin:0}
+nav{padding:15px;text-align:center}
+nav a{color:white;margin:10px;text-decoration:none}
+.hero{
+ text-align:center;
+ padding:65px 15px;
+ background:linear-gradient(135deg,#30205b,#10101b);
+}
+.hero h2{font-size:34px;color:#c4b5fd}
+.hero p{color:#ddd;line-height:1.7}
+.btn{
+ background:#8b5cf6;
+ color:white;
+ border:0;
+ padding:13px 22px;
+ border-radius:8px;
+ text-decoration:none;
+ display:inline-block;
+ margin:8px;
+ cursor:pointer;
+}
+section{padding:30px 15px;text-align:center}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px;
+ max-width:950px;
+ margin:auto;
+}
+.card{
+ background:#202033;
+ padding:22px;
+ border-radius:13px;
+ border:1px solid #444;
+}
+.card h3{color:#c4b5fd}
+.card p{color:#ccc;line-height:1.6}
+footer{
+ background:#19192b;
+ text-align:center;
+ padding:25px;
+ color:#bbb;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>SANIT JATAV</h1>
+<p>AI PHOTO EDITING WEBSITE</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#prompts">Prompts</a>
+<a href="#tutorials">Tutorials</a>
+<a href="#about">About</a>
+</nav>
+
+<div class="hero" id="home">
+<h2>Welcome To My Website</h2>
+<p>Discover Trending AI Photo Editing Prompts<br>
+Create Amazing Cinematic Photos With AI</p>
+<a href="#prompts" class="btn">Explore Prompts</a>
+</div>
+
+<section id="prompts">
+<h2>🔥 Trending AI Prompts</h2>
+<div class="cards">
+
+<div class="card">
+<h3>🎬 Cinematic Portrait</h3>
+<p>Create a realistic cinematic portrait with dramatic lighting and beautiful background.</p>
+<button class="btn" onclick="copyPrompt(this)">Copy Prompt</button>
+</div>
+
+<div class="card">
+<h3>🌸 Beautiful Portrait</h3>
+<p>Create a beautiful realistic portrait with soft lighting and dreamy background.</p>
+<button class="btn" onclick="copyPrompt(this)">Copy Prompt</button>
+</div>
+
+<div class="card">
+<h3>👑 Royal Look</h3>
+<p>Create a royal fashion portrait with stylish outfit and cinematic atmosphere.</p>
+<button class="btn" onclick="copyPrompt(this)">Copy Prompt</button>
+</div>
+
+</div>
+</section>
+
+<section id="tutorials">
+<h2>📸 Photo Editing Tutorials</h2>
+<div class="cards">
+<div class="card">
+<h3>AI Photo Editing</h3>
+<p>Learn how to create amazing photos using AI tools.</p>
+</div>
+<div class="card">
+<h3>Instagram Trending Edits</h3>
+<p>Discover creative photo editing ideas for social media.</p>
+</div>
+<div class="card">
+<h3>Cinematic Editing</h3>
+<p>Explore cinematic styles and creative prompts.</p>
+</div>
+</div>
+</section>
+
+<section id="about">
+<h2>About Me</h2>
+<p>Welcome to SANIT JATAV website.</p>
+<p>Here you can discover AI photo editing prompts and tutorials.</p>
+</section>
+
+<footer>
+<h3>SANIT JATAV ❤️</h3>
+<p>My Creative AI Photo Editing World</p>
+<p>© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+function copyPrompt(button){
+ const prompt=button.parentElement.querySelector("p").innerText;
+ if(navigator.clipboard){
+ navigator.clipboard.writeText(prompt)
+ .then(()=>alert("Prompt copied successfully!"))
+ .catch(()=>alert("Please copy the prompt manually."));
+ }else{
+ alert(prompt);
+ }
+}
+</script>
+
+</body>
+</html>
