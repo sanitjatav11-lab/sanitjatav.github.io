@@ -129,6 +129,101 @@ function copyPrompt(button){
  alert(prompt);
  }
 }
+const promptCategories = [
+  "Royal Portrait",
+  "Cinematic Portrait",
+  "Wedding Photography",
+  "Traditional Look",
+  "Instagram Style",
+  "Model Photography",
+  "Fashion Portrait",
+  "Nature Photography",
+  "Professional Look",
+  "Fantasy Portrait"
+];
+
+const promptScenes = [
+  "royal palace with golden decorations",
+  "beautiful mountain background",
+  "cinematic city at night",
+  "luxury hotel background",
+  "flower garden in golden sunlight",
+  "dramatic dark studio background",
+  "beautiful sunset near the sea",
+  "traditional Indian village background",
+  "luxury fashion photoshoot",
+  "magical dreamy forest",
+  "modern city street",
+  "royal vintage mansion",
+  "beautiful waterfall background",
+  "cinematic rainy street",
+  "luxury car photoshoot",
+  "golden hour outdoor portrait",
+  "beautiful winter landscape",
+  "wedding stage with flowers",
+  "premium fashion studio",
+  "colorful festival background",
+  "dramatic mountain sunset",
+  "beautiful rooftop background",
+  "luxury black and gold theme",
+  "cinematic blue lighting",
+  "romantic garden background",
+  "modern glass building",
+  "royal throne room",
+  "beautiful beach background",
+  "dreamy pink background",
+  "professional photography studio",
+  "traditional palace courtyard",
+  "cinematic foggy forest",
+  "luxury fashion runway",
+  "beautiful lake background",
+  "golden palace hallway",
+  "dramatic spotlight background",
+  "colorful flower field",
+  "modern luxury apartment",
+  "cinematic desert landscape",
+  "beautiful rainy garden",
+  "royal wedding decoration",
+  "elegant marble interior",
+  "sunlit countryside",
+  "luxury rooftop at night",
+  "magical fantasy castle",
+  "beautiful autumn forest",
+  "cinematic railway station",
+  "premium black studio",
+  "romantic sunset landscape",
+  "dreamy cloud background"
+];
+
+const promptCards = document.getElementById("promptCards");
+
+promptCategories.forEach((category, categoryIndex) => {
+  promptScenes.forEach((scene, sceneIndex) => {
+    const prompt = `Create a high quality ${category.toLowerCase()} with a stylish outfit, natural realistic face, ${scene}, professional photography, detailed textures, beautiful composition, cinematic lighting, ultra realistic, 4K quality.`;
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = `${category} ${sceneIndex + 1}`;
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = prompt;
+
+    const button = document.createElement("button");
+    button.className = "btn";
+    button.textContent = "Copy Prompt";
+    button.onclick = function() {
+      copyPrompt(this);
+    };
+
+    card.appendChild(heading);
+    card.appendChild(paragraph);
+    card.appendChild(button);
+    promptCards.appendChild(card);
+  });
+});
+
 </script>
 
 </body>
